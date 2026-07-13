@@ -8,17 +8,17 @@ import {
 
 import routes from './routes'
 
-export default defineRouter(function () {
-  const createHistory = process.env.SERVER
+export default defineRouter(() => {
+  const createHistory = import.meta.env.SSR
     ? createMemoryHistory
-    : (process.env.VUE_ROUTER_MODE === 'history'
-        ? createWebHistory
-        : createWebHashHistory)
+    : import.meta.env.VITE_ROUTER_MODE === 'history'
+      ? createWebHistory
+      : createWebHashHistory
 
   const Router = createRouter({
-    scrollBehavior: () => ({ left: 0, top: 0 }),
-    history: createHistory(process.env.VUE_ROUTER_BASE),
-    routes
+    routes,
+    history: createHistory(import.meta.env.VITE_ROUTER_BASE),
+    scrollBehavior: () => ({ left: 0, top: 0 })
   })
 
   Router.beforeEach((to) => {
